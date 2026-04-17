@@ -1,36 +1,47 @@
 import java.util.*;
-import java.util.stream.*;
 
-class Bogie {
-    String name;
-    int capacity;
+class GoodsBogie {
+    String type;
+    String cargo;
 
-    Bogie(String name, int capacity) {
-        this.name = name;
-        this.capacity = capacity;
+    GoodsBogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
     }
 
-    public int getCapacity() {
-        return capacity;
+    public String getType() {
+        return type;
+    }
+
+    public String getCargo() {
+        return cargo;
     }
 }
 
-public class TrainConsistApp {
+public class TrainSafetyApp {
     public static void main(String[] args) {
 
-        // Create list of bogies
-        List<Bogie> bogies = new ArrayList<>();
-        bogies.add(new Bogie("B1", 72));
-        bogies.add(new Bogie("B2", 50));
-        bogies.add(new Bogie("B3", 72));
-        bogies.add(new Bogie("B4", 30));
+        // Create list of goods bogies
+        List<GoodsBogie> bogies = new ArrayList<>();
+        bogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        bogies.add(new GoodsBogie("Open", "Coal"));
+        bogies.add(new GoodsBogie("Box", "Grain"));
+        bogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
 
-        // Calculate total seats using map + reduce
-        int totalSeats = bogies.stream()
-                .map(b -> b.getCapacity())
-                .reduce(0, Integer::sum);
+        // Safety check using allMatch
+        boolean isSafe = bogies.stream()
+                .allMatch(b -> {
+                    if (b.getType().equals("Cylindrical")) {
+                        return b.getCargo().equals("Petroleum");
+                    }
+                    return true; // other types allowed
+                });
 
-        // Print result
-        System.out.println("Total Seating Capacity: " + totalSeats);
+        // Output
+        if (isSafe) {
+            System.out.println("Train is SAFE");
+        } else {
+            System.out.println("Train is NOT SAFE");
+        }
     }
 }
